@@ -29,6 +29,16 @@ python PythonUtilities/file_reader.py notes.txt
 
 `api_get_post.py` takes the URL and optional JSON body on the command line. It does not ship with API keys.
 
+
+## Tests
+
+```bash
+pip install -r requirements.txt
+pytest -v
+```
+
+`pytest.ini` sets `pythonpath = PythonUtilities`. HTTP calls in `api_get_post.py` use a 10-second timeout (tests mock `requests`; no live network). `file_reader.py` refuses files larger than 1 MiB.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
