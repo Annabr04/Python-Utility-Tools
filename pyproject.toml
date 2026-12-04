@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-utility-tools"
+version = "0.2.0"
+description = "Small command-line utilities for pretty-printing JSON, issuing HTTP GET/POST requests, and reading text files."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Anna Brackat" }]
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[project.scripts]
+json-formatter = "PythonUtilities.json_formatter:main"
+api-get-post = "PythonUtilities.api_get_post:main"
+file-reader = "PythonUtilities.file_reader:main"
+
+[tool.setuptools.packages.find]
+include = ["PythonUtilities*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["PythonUtilities"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["PythonUtilities", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

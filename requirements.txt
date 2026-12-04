@@ -1,1 +1,4 @@
+# Prefer: pip install -e ".[dev]"
 requests>=2.31.0
+pytest==9.2.0
+ruff==0.17.6
